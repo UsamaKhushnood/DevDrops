@@ -1,0 +1,21 @@
+# 💧 DevDrops
+
+One small, finished dev tool every day — built in public.
+
+## The idea
+
+Every day, one small thing. A Python script, a Vue composable, a Laravel helper, an AI demo — small, finished, documented, and working. No half-done projects, no empty commits.
+
+## Drops
+
+| Day | Date | Drop | What it does |
+|-----|------|------|--------------|
+| 01 | 2026-12-05 | [Folder Organizer](day-01-folder-organizer/) | Python CLI that tidies any folder by file type, with dry-run and undo |
+
+## Rules
+
+1. **Small** — one focused tool, not a framework.
+2. **Finished** — working code, tested, with a README.
+3. **Daily** — a new drop every day.
+
+Built by [Usama Khushnood](https://github.com/UsamaKhushnood).
