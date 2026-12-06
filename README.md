@@ -11,6 +11,7 @@ Every day, one small thing. A Python script, a Vue composable, a Laravel helper,
 | Day | Date | Drop | What it does |
 |-----|------|------|--------------|
 | 01 | 2026-12-05 | [Folder Organizer](day-01-folder-organizer/) | Python CLI that tidies any folder by file type, with dry-run and undo |
+| 02 | 2026-12-06 | [useLocalStorage](day-02-use-local-storage/) | Vue 3 composable that syncs a ref with localStorage, with cross-tab sync and SSR safety |
 
 ## Rules
 
