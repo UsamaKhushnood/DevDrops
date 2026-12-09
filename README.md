@@ -14,6 +14,7 @@ Every day, one small thing. A Python script, a Vue composable, a Laravel helper,
 | 02 | 2026-12-06 | [useLocalStorage](day-02-use-local-storage/) | Vue 3 composable that syncs a ref with localStorage, with cross-tab sync and SSR safety |
 | 03 | 2026-12-07 | [Text Tools](day-03-text-tools/) | Zero-dependency JavaScript string toolkit: slugs, excerpts, reading time, initials and more |
 | 04 | 2026-12-08 | [md-toc](day-04-md-toc/) | Python CLI that generates or updates a Markdown table of contents, with GitHub-style anchors and a CI-friendly --check mode |
+| 05 | 2026-12-09 | [Money Helper](day-05-money-helper/) | Dependency-free PHP/Laravel helper that formats, parses and converts money in PKR, USD, CAD, AED and more |
 
 ## Rules
 
