@@ -1,0 +1,127 @@
+/* toast.css — styles for DevDrops toast notifications (day-06).
+   Pair with toast.js. No dependencies, no build step. */
+
+.devdrops-toast-container {
+  position: fixed;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.devdrops-toast-top-right { top: 16px; right: 16px; }
+.devdrops-toast-top-left { top: 16px; left: 16px; }
+.devdrops-toast-bottom-right { bottom: 16px; right: 16px; }
+.devdrops-toast-bottom-left { bottom: 16px; left: 16px; }
+.devdrops-toast-top-center { top: 16px; left: 50%; transform: translateX(-50%); }
+.devdrops-toast-bottom-center { bottom: 16px; left: 50%; transform: translateX(-50%); }
+
+.devdrops-toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  overflow: hidden;
+  color: #1f2937;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #6b7280;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  pointer-events: auto;
+  animation: devdrops-toast-in 0.25s ease-out;
+}
+
+.devdrops-toast-success { border-left-color: #16a34a; }
+.devdrops-toast-error { border-left-color: #dc2626; }
+.devdrops-toast-info { border-left-color: #2563eb; }
+.devdrops-toast-warning { border-left-color: #d97706; }
+
+.devdrops-toast-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #6b7280;
+}
+
+.devdrops-toast-success .devdrops-toast-icon { background: #16a34a; }
+.devdrops-toast-error .devdrops-toast-icon { background: #dc2626; }
+.devdrops-toast-info .devdrops-toast-icon { background: #2563eb; }
+.devdrops-toast-warning .devdrops-toast-icon { background: #d97706; }
+
+.devdrops-toast-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.devdrops-toast-title {
+  font-weight: 650;
+}
+
+.devdrops-toast-message {
+  overflow-wrap: break-word;
+}
+
+.devdrops-toast-close {
+  flex-shrink: 0;
+  padding: 0;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.devdrops-toast-close:hover {
+  color: #1f2937;
+  background: #f3f4f6;
+}
+
+.devdrops-toast-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: left;
+  background: currentColor;
+  opacity: 0.25;
+  animation-name: devdrops-toast-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes devdrops-toast-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes devdrops-toast-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .devdrops-toast { animation: none; }
+  .devdrops-toast-progress { animation: none; display: none; }
+}
