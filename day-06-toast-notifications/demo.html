@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toast Notifications — DevDrops Day 6 demo</title>
+  <link rel="stylesheet" href="toast.css">
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 40px 20px; background: #f9fafb; color: #111827; }
+    main { max-width: 640px; margin: 0 auto; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    p { color: #4b5563; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+    button { padding: 10px 16px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; font-size: 14px; cursor: pointer; }
+    button:hover { background: #f3f4f6; }
+    label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 14px; }
+    select { padding: 8px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+    code { background: #eef2ff; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Toast Notifications</h1>
+    <p>DevDrops Day 6 — dependency-free toasts. Click a button, or hover a toast to pause its timer.</p>
+
+    <div class="row">
+      <button data-kind="success">Success</button>
+      <button data-kind="error">Error</button>
+      <button data-kind="info">Info</button>
+      <button data-kind="warning">Warning</button>
+      <button id="sticky">Sticky (no auto-dismiss)</button>
+      <button id="clear">Dismiss all</button>
+    </div>
+
+    <label for="position">Position</label>
+    <select id="position">
+      <option value="top-right" selected>top-right</option>
+      <option value="top-left">top-left</option>
+      <option value="bottom-right">bottom-right</option>
+      <option value="bottom-left">bottom-left</option>
+      <option value="top-center">top-center</option>
+      <option value="bottom-center">bottom-center</option>
+    </select>
+
+    <p>Try it: <code>toast.success('Profile saved.')</code> — see <code>README.md</code> for the full API.</p>
+  </main>
+
+  <script type="module">
+    import { createToastSystem } from './toast.js';
+
+    let toast = createToastSystem();
+
+    const messages = {
+      success: ['Profile saved.', 'Payment received.'],
+      error: ['Could not reach the server.', 'Upload failed — try again.'],
+      info: ['New version available.', 'Your session expires in 5 minutes.'],
+      warning: ['Storage is 90% full.', 'You have unsaved changes.'],
+    };
+
+    document.querySelectorAll('[data-kind]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kind = btn.dataset.kind;
+        const list = messages[kind];
+        const msg = list[Math.floor(Math.random() * list.length)];
+        toast[kind](msg, { title: kind[0].toUpperCase() + kind.slice(1) });
+      });
+    });
+
+    document.getElementById('sticky').addEventListener('click', () => {
+      toast.warning('This one stays until you close it.', { duration: 0, title: 'Sticky' });
+    });
+
+    document.getElementById('clear').addEventListener('click', () => toast.dismissAll());
+
+    document.getElementById('position').addEventListener('change', (e) => {
+      toast.dismissAll();
+      toast = createToastSystem({ position: e.target.value });
+      toast.info(`Position: ${e.target.value}`);
+    });
+  </script>
+</body>
+</html>
