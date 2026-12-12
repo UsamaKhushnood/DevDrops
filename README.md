@@ -17,6 +17,7 @@ Every day, one small thing. A Python script, a Vue composable, a Laravel helper,
 | 05 | 2026-12-09 | [Money Helper](day-05-money-helper/) | Dependency-free PHP/Laravel helper that formats, parses and converts money in PKR, USD, CAD, AED and more |
 | 06 | 2026-12-10 | [Toast Notifications](day-06-toast-notifications/) | Dependency-free CSS/JS toast notifications with types, titles, hover-pause timer, progress bar and a max-toast cap |
 | 07 | 2026-12-11 | [Link Checker](day-07-link-checker/) | Python CLI that finds broken links in a URL list or by crawling a site, with redirects, JSON reports and a CI-friendly exit code |
+| 08 | 2026-12-12 | [usePagination](day-08-use-pagination/) | Vue 3 composable for client-side pagination: page clamping when lists shrink, page-size anchoring and ellipsis page numbers |
 
 ## Rules
 
