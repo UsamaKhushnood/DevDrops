@@ -19,6 +19,7 @@ Every day, one small thing. A Python script, a Vue composable, a Laravel helper,
 | 07 | 2026-12-11 | [Link Checker](day-07-link-checker/) | Python CLI that finds broken links in a URL list or by crawling a site, with redirects, JSON reports and a CI-friendly exit code |
 | 08 | 2026-12-12 | [usePagination](day-08-use-pagination/) | Vue 3 composable for client-side pagination: page clamping when lists shrink, page-size anchoring and ellipsis page numbers |
 | 09 | 2026-12-13 | [Agent Loop](day-09-agent-loop/) | Tiny tool-using AI agent loop in stdlib Python: pluggable model, error-as-observation recovery, step budget and an OpenAI-compatible adapter |
+| 10 | 2026-12-14 | [Business Days](day-10-business-days/) | Dependency-free PHP/Laravel helper for business-day arithmetic: add/subtract working days, count between dates, configurable weekend and holidays |
 
 ## Rules
 
