@@ -20,6 +20,7 @@ Every day, one small thing. A Python script, a Vue composable, a Laravel helper,
 | 08 | 2026-12-12 | [usePagination](day-08-use-pagination/) | Vue 3 composable for client-side pagination: page clamping when lists shrink, page-size anchoring and ellipsis page numbers |
 | 09 | 2026-12-13 | [Agent Loop](day-09-agent-loop/) | Tiny tool-using AI agent loop in stdlib Python: pluggable model, error-as-observation recovery, step budget and an OpenAI-compatible adapter |
 | 10 | 2026-12-14 | [Business Days](day-10-business-days/) | Dependency-free PHP/Laravel helper for business-day arithmetic: add/subtract working days, count between dates, configurable weekend and holidays |
+| 11 | 2026-12-15 | [Retry Helper](day-11-retry-helper/) | Zero-dependency JavaScript retry helper with exponential backoff, jitter, abort support and a composable timeout |
 
 ## Rules
 
