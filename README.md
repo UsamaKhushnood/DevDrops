@@ -23,6 +23,7 @@ Every day, one small thing. A Python script, a Vue composable, a Laravel helper,
 | 11 | 2026-12-15 | [Retry Helper](day-11-retry-helper/) | Zero-dependency JavaScript retry helper with exponential backoff, jitter, abort support and a composable timeout |
 | 12 | 2026-12-16 | [env-doctor](day-12-env-doctor/) | Python CLI that lints a .env file against .env.example — missing/duplicate keys, placeholders, quoting traps — without ever printing secret values |
 | 13 | 2026-12-18 | [useClipboard](day-13-use-clipboard/) | Vue 3 composable for copy-to-clipboard buttons: async Clipboard API with legacy textarea fallback, self-resetting copied flag and error state |
+| 14 | 2026-12-20 | [TOTP Helper](day-14-totp-helper/) | Dependency-free PHP/Laravel helper for authenticator-app 2FA codes (RFC 6238): secret generation, otpauth QR URI, constant-time verify with clock-drift window  |
 
 ## Rules
 
