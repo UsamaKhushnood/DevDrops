@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modal Dialog — DevDrops Day 15 demo</title>
+  <link rel="stylesheet" href="modal.css">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 3rem auto; max-width: 36rem; padding: 0 1rem; line-height: 1.6; }
+    button.demo { padding: 0.55rem 1.1rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; background: #fff; font: inherit; font-weight: 600; cursor: pointer; margin-right: 0.5rem; }
+    #log { color: #475569; }
+  </style>
+</head>
+<body>
+  <h1>Modal Dialog</h1>
+  <p>Dependency-free accessible modal: focus trap, Escape and backdrop close,
+     scroll lock, focus returns to the button that opened it. Try Tab inside a dialog.</p>
+  <p>
+    <button class="demo" id="open-basic" type="button">Open modal</button>
+    <button class="demo" id="open-form" type="button">Open form modal</button>
+    <button class="demo" id="open-confirm" type="button">Delete something…</button>
+  </p>
+  <p id="log" aria-live="polite"></p>
+
+  <script type="module">
+    import { createModal, confirmDialog } from './modal.js';
+
+    const log = document.getElementById('log');
+
+    const basic = createModal({
+      title: 'Hello from DevDrops',
+      content: 'This modal traps focus, closes on Escape or a backdrop click, and returns focus when it closes.',
+      onClose: (reason) => { log.textContent = `Basic modal closed (${reason}).`; },
+    });
+    document.getElementById('open-basic').addEventListener('click', () => basic.open());
+
+    const formContent = document.createElement('div');
+    formContent.innerHTML = `
+      <p><label>Your name<br><input type="text" placeholder="Usama"></label></p>
+      <p><label>Plan<br>
+        <select><option>Free</option><option>Pro</option></select></label></p>
+      <div class="devdrops-modal-actions">
+        <button type="button" class="devdrops-modal-btn" data-modal-close>Cancel</button>
+        <button type="button" class="devdrops-modal-btn devdrops-modal-btn-primary" data-modal-close>Save</button>
+      </div>`;
+    const form = createModal({ title: 'Edit profile', content: formContent });
+    document.getElementById('open-form').addEventListener('click', () => form.open());
+
+    document.getElementById('open-confirm').addEventListener('click', async () => {
+      const ok = await confirmDialog({
+        title: 'Delete this project?',
+        message: 'This cannot be undone. All files and settings will be removed.',
+        confirmText: 'Delete',
+        danger: true,
+      });
+      log.textContent = ok ? 'Confirmed — deleted (not really, this is a demo).' : 'Cancelled. Nothing was deleted.';
+    });
+  </script>
+</body>
+</html>

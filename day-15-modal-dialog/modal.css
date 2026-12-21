@@ -1,0 +1,161 @@
+/* modal.css — styling for modal.js. No framework, no build step. */
+
+.devdrops-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.devdrops-modal-backdrop[hidden] {
+  display: none;
+}
+
+.devdrops-modal {
+  width: 100%;
+  max-width: 28rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 0.75rem;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  outline: none;
+}
+
+.devdrops-modal-open .devdrops-modal {
+  animation: devdrops-modal-in 160ms ease-out;
+}
+
+@keyframes devdrops-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.devdrops-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 0;
+}
+
+.devdrops-modal-title {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.devdrops-modal-close {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.25rem -0.25rem 0 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #475569;
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.devdrops-modal-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.devdrops-modal-body {
+  padding: 0.75rem 1.25rem 1.25rem;
+  line-height: 1.55;
+}
+
+.devdrops-modal-body p {
+  margin: 0 0 0.75rem;
+}
+
+.devdrops-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.devdrops-modal-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.devdrops-modal-btn:hover {
+  background: #f8fafc;
+}
+
+.devdrops-modal-btn-primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.devdrops-modal-btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.devdrops-modal-btn-danger {
+  border-color: #dc2626;
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.devdrops-modal-btn-danger:hover {
+  background: #b91c1c;
+}
+
+.devdrops-modal :focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .devdrops-modal {
+    background: #1e293b;
+    color: #f1f5f9;
+  }
+  .devdrops-modal-close {
+    color: #94a3b8;
+  }
+  .devdrops-modal-close:hover {
+    background: #334155;
+    color: #f1f5f9;
+  }
+  .devdrops-modal-btn {
+    border-color: #475569;
+    background: #1e293b;
+    color: #f1f5f9;
+  }
+  .devdrops-modal-btn:hover {
+    background: #334155;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .devdrops-modal-open .devdrops-modal {
+    animation: none;
+  }
+}
