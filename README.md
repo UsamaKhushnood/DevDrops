@@ -28,6 +28,7 @@ Every day, one small thing. A Python script, a Vue composable, a Laravel helper,
 | 16 | 2026-12-22 | [dup-finder](day-16-dup-finder/) | Stdlib Python CLI that finds duplicate files by SHA-256 content hash (size-grouped for speed), with reclaimable-space report, JSON mode and a dry-run-first --delete that always keeps one copy |
 | 17 | 2026-12-23 | [useDebounce](day-17-use-debounce/) | Vue 3 debounce composables: useDebounceFn and a settled-value useDebouncedValue ref, with leading/trailing edges, maxWait, cancel/flush/pending and auto-cancel on unmount |
 | 18 | 2026-12-24 | [cron-next](day-18-cron-next/) | Zero-dependency JavaScript cron parser: next-run calculation with steps, lists, ranges, JAN-DEC/SUN-SAT names, @daily-style aliases, the day-of-month/day-of-week OR rule and leap-year handling |
+| 19 | 2026-12-25 | [Humanize](day-19-humanize/) | Dependency-free PHP/Laravel helper for human-readable labels: file sizes (KB/MiB), durations, relative time, ordinals, compact counts and natural-language lists |
 
 ## Rules
 
