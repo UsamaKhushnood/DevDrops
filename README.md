@@ -29,6 +29,7 @@ Every day, one small thing. A Python script, a Vue composable, a Laravel helper,
 | 17 | 2026-12-23 | [useDebounce](day-17-use-debounce/) | Vue 3 debounce composables: useDebounceFn and a settled-value useDebouncedValue ref, with leading/trailing edges, maxWait, cancel/flush/pending and auto-cancel on unmount |
 | 18 | 2026-12-24 | [cron-next](day-18-cron-next/) | Zero-dependency JavaScript cron parser: next-run calculation with steps, lists, ranges, JAN-DEC/SUN-SAT names, @daily-style aliases, the day-of-month/day-of-week OR rule and leap-year handling |
 | 19 | 2026-12-25 | [Humanize](day-19-humanize/) | Dependency-free PHP/Laravel helper for human-readable labels: file sizes (KB/MiB), durations, relative time, ordinals, compact counts and natural-language lists |
+| 20 | 2026-12-26 | [csv-cleaner](day-20-csv-cleaner/) | Stdlib Python CLI that tidies messy CSV exports: snake_case headers, trimmed cells, empty/duplicate rows dropped, optional empty-column drop and numeric-aware sort, delimiter sniffing and a JSON stats report |
 
 ## Rules
 
